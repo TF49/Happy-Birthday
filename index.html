@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生日快乐祝福</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 配置Tailwind自定义颜色和字体 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF6B8B',
+            secondary: '#7469B6',
+            accent: '#FFD166',
+            dark: '#2C3E50',
+            light: '#F8FAFC'
+          },
+          fontFamily: {
+            birthday: ['"Comic Sans MS"', '"Marker Felt"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .animate-pulse-slow {
+        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      .animate-scale {
+        animation: scale 2s ease-in-out infinite;
+      }
+      .bg-gradient-birthday {
+        background: linear-gradient(135deg, #FF6B8B 0%, #7469B6 100%);
+      }
+    }
+  </style>
+  <style>
+    /* 全局动画定义 */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes scale {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    /* 页面过渡效果 */
+    .page {
+      transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    }
+    .page-enter {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .page-enter-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .page-exit {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .page-exit-active {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    /* 隐藏滚动条但保留滚动功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-light dark:bg-dark text-dark dark:text-light min-h-screen overflow-x-hidden no-scrollbar">
+  <!-- 页面容器 -->
+  <div id="app" class="relative min-h-screen">
+    <!-- 页面1: 欢迎页面 -->
+    <div id="page1" class="page absolute inset-0 flex flex-col items-center justify-center bg-gradient-birthday p-6">
+      <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-birthday font-bold text-white text-shadow animate-float text-center mb-8">
+        生日快乐！
+      </h1>
+      <div class="w-48 h-48 md:w-64 md:h-64 bg-white/20 rounded-full backdrop-blur-sm flex items-center justify-center mb-12 animate-pulse-slow">
+        <i class="fa fa-birthday-cake text-[clamp(3rem,10vw,5rem)] text-white"></i>
+      </div>
+      <button id="toPage2" class="px-8 py-4 bg-white text-primary font-birthday text-xl md:text-2xl rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-white/50 animate-scale">
+        开始祝福 <i class="fa fa-arrow-right ml-2"></i>
+      </button>
+      <!-- 装饰元素 -->
+      <div class="absolute top-10 left-10 w-16 h-16 bg-accent rounded-full opacity-70 animate-float"></div>
+      <div class="absolute bottom-10 right-10 w-20 h-20 bg-secondary rounded-full opacity-60 animate-float" style="animation-delay: 1s"></div>
+      <div class="absolute top-1/4 right-1/4 w-12 h-12 bg-primary rounded-full opacity-80 animate-float" style="animation-delay: 2s"></div>
+    </div>
+
+    <!-- 其他页面将通过JavaScript动态加载 -->
+  </div>
+
+  <!-- 主脚本文件 -->
+  <script src="app.js"></script>
+</body>
+</html>
