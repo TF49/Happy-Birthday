@@ -75,6 +75,9 @@ function init() {
       navigateToPage(currentPageIndex - 1);
     }
   }
+  
+  // 添加照片雨样式
+  addPhotoRainStyles();
 }
 
 // 生成所有页面
@@ -154,6 +157,10 @@ function createPage(pageData) {
       photoWall.appendChild(photo);
     }
     content.appendChild(photoWall);
+    
+    // 添加照片雨效果
+    const photoRain = createPhotoRain();
+    page.appendChild(photoRain);
   } else if (pageData.id === 'page4') {
     // 许愿输入框
     const wishInput = document.createElement('textarea');
@@ -182,7 +189,7 @@ function createPage(pageData) {
 
     const cardText = document.createElement('p');
     cardText.className = 'text-[clamp(1rem,3vw,1.2rem)] font-birthday text-white italic';
-    cardText.textContent = '感谢每一个陪伴我的人，因为有你们，生活才如此美好。';
+    cardText.textContent = '承蒙时光不弃，终究又长大了一岁，愿未来眼里是阳光，笑里是坦荡！';
     card.appendChild(cardText);
 
     content.appendChild(card);
@@ -245,6 +252,75 @@ function createPage(pageData) {
   }
 
   app.appendChild(page);
+}
+
+// 修改后的 createPhotoRain 函数
+function createPhotoRain() {
+  const photoRainContainer = document.createElement('div');
+  photoRainContainer.id = 'photo-rain';
+  photoRainContainer.className = 'absolute inset-0 pointer-events-none z-20';
+  
+  // 创建多个照片雨滴
+  const totalPhotos = 10; // 假设您总共有10张图片
+  for (let i = 0; i < 30; i++) //雨滴数量
+    {
+    const photo = document.createElement('div');
+    photo.className = 'absolute w-16 h-16 rounded-lg overflow-hidden opacity-80';
+    
+    // 循环选择照片，使用所有图片
+    const photoIndex = (i % totalPhotos) + 1;
+    photo.innerHTML = `<img src="images/photo${photoIndex}.png" alt="回忆照片" class="w-full h-full object-cover">`;
+    
+    // 设置初始位置和动画
+    const leftPos = Math.random() * 100;
+    photo.style.left = `${leftPos}%`;
+    photo.style.top = '-100px';
+    
+    // 添加动画样式
+    const animationDuration = 3 + Math.random() * 5;
+    const animationDelay = Math.random() * 5;
+    
+    photo.style.animation = `photoRainFall ${animationDuration}s linear ${animationDelay}s infinite`;
+    photoRainContainer.appendChild(photo);
+  }
+  
+  return photoRainContainer;
+}
+
+// 替换原有的 addPhotoRainStyles 函数
+function addPhotoRainStyles() {
+  // 检查是否已经添加过样式
+  if (document.getElementById('photo-rain-styles')) return;
+  
+  const style = document.createElement('style');
+  style.id = 'photo-rain-styles';
+  style.textContent = `
+    @keyframes photoRainFall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+      }
+      70% {
+        transform: translateY(calc(100vh - 150px)) rotate(360deg);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+      }
+      80% {
+        transform: translateY(calc(100vh - 120px)) rotate(360deg);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+      }
+      85% {
+        transform: translateY(calc(100vh - 135px)) rotate(360deg);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+      }
+      90% {
+        transform: translateY(calc(100vh - 125px)) rotate(360deg);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+      }
+      100% {
+        transform: translateY(calc(100vh - 130px)) rotate(360deg);
+      }
+    }
+  `;
+  document.head.appendChild(style);
 }
 
 // 导航到指定页面
